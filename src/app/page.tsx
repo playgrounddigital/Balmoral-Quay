@@ -9,6 +9,9 @@ import WakeImage from '@/components/bq/sections/WakeImage'
 import Location from '@/components/bq/sections/Location'
 import FooterEnquiry from '@/components/bq/sections/FooterEnquiry'
 
+/** ISR: the hero conditions strip (src/lib/conditions.ts) refreshes every 15 min (keep in step with REVALIDATE there) */
+export const revalidate = 900
+
 export const metadata = pageMetadata({ title: seo.defaultTitle, description: seo.description, path: '/', absolute: true })
 
 /**

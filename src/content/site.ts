@@ -50,10 +50,9 @@ export const social = {
 } as const
 
 /* ------------------------------------------------------------------ 1. Strip + hero */
-/** the thin conditions strip above the hero (static, as designed) */
+/** the thin conditions strip above the hero; the values are live (src/lib/conditions.ts) */
 export const conditions = {
   label: 'Conditions on Corio Bay',
-  items: ['Tue, 13th Oct', 'Wind · 17.0 knots 230° SW', 'Seas · 1 metre', 'Tide · H 12:30 PM · 1.11 M'],
 } as const
 
 export const hero = {
