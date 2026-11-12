@@ -1,0 +1,106 @@
+/* Berth map motion + states (BerthMap.tsx). Shown by the section's [data-shown] (SectionReveal):
+   the plan wipes in from the shore outwards (clip, 1400ms), then the berth pills pop in one after
+   another (opacity + scale .6 → 1, 35ms apart). Hover / focus / selected: the navy pill turns white
+   with navy type; selected also gets a navy ring. Without JS / failsafe: all visible. Reduced
+   motion: fades only. */
+
+/* ---------------------------------------------------------------- the plan wipe */
+.plan {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--d-image) var(--e-out) 150ms;
+}
+:global([data-shown]) .plan {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------------------------------------------------------------- pills */
+.hit {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pop {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 600ms var(--e-out),
+    transform 700ms var(--e-out);
+  transition-delay: calc(700ms + var(--pi, 0) * 35ms);
+}
+:global([data-shown]) .pop {
+  opacity: 1;
+  transform: none;
+}
+
+.body {
+  fill: var(--navy);
+  transition: fill var(--d-hover) var(--e-out);
+}
+.num {
+  fill: #fff;
+  pointer-events: none;
+  transition: fill var(--d-hover) var(--e-out);
+}
+.ring {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.25;
+  opacity: 0;
+  transition: opacity var(--d-hover) var(--e-out);
+}
+.hitArea {
+  fill: transparent;
+}
+
+.hit:hover .body,
+.hit:focus-visible .body,
+.hit[aria-pressed='true'] .body {
+  fill: #fff;
+}
+.hit:hover .num,
+.hit:focus-visible .num,
+.hit[aria-pressed='true'] .num {
+  fill: var(--navy);
+}
+.hit:focus-visible .ring,
+.hit[aria-pressed='true'] .ring {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- selection read-out */
+.panel {
+  animation: panel-in 600ms var(--e-out) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- no JS / failsafe / reduced motion */
+:global(html:is(:not([data-js]), [data-failsafe])) .plan {
+  clip-path: none;
+}
+:global(html:is(:not([data-js]), [data-failsafe])) .pop {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan {
+    clip-path: none !important;
+  }
+  .pop {
+    transform: none !important;
+  }
+  .panel {
+    animation: none;
+  }
+}

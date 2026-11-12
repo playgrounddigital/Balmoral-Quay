@@ -1,0 +1,37 @@
+/* Advantage cards: the line icons draw in stroke by stroke (1600ms each, 90ms apart, after
+   --icon-d) once a reveal ancestor is shown. Stroke ~1.15px at 1440, ~1px on phones (the box
+   renders at 0.76 scale there). Visible without JS, after the failsafe and under reduced motion. */
+
+.icon {
+  display: block;
+  overflow: visible;
+  stroke-width: 1.15;
+}
+
+.icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1600ms var(--e-out);
+  transition-delay: calc(var(--icon-d, 0ms) + 250ms + var(--i, 0) * 90ms);
+}
+
+:global([data-shown]) .icon path {
+  stroke-dashoffset: 0;
+}
+
+:global(html:is(:not([data-js]), [data-failsafe])) .icon path {
+  stroke-dashoffset: 0;
+}
+
+@media (max-width: 767px) {
+  .icon {
+    stroke-width: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}

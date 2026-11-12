@@ -1,0 +1,60 @@
+/* Accordion (a disclosure list): a row opens by animating its
+   panel's grid row 0fr → 1fr (height auto, 700ms; closes in 450ms), the inner content slides down
+   from under the header (y -24 → 0, opacity, +150ms), the ↓ arrow turns to ↑.
+   States are data attributes set by Accordion.tsx: row[data-open]. */
+
+/* the → drawn pointing down (↓) when closed, up (↑) when open */
+.arrow {
+  transform-origin: 50% 50%;
+  transform: rotate(90deg);
+  transition: transform 400ms var(--e-out);
+}
+.row[data-open] .arrow {
+  transform: rotate(-90deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 450ms var(--e-out), visibility 0s linear 450ms;
+}
+.row[data-open] .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--d-acc) var(--e-out), visibility 0s linear 0s;
+}
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.inner {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+  transition: opacity 250ms var(--e-out), transform 450ms var(--e-out);
+}
+.row[data-open] .inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms var(--e-out) 150ms, transform var(--d-acc) var(--e-out) 150ms;
+}
+
+/* no JS: every panel open */
+:global(html:not([data-js])) .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+:global(html:not([data-js])) .inner {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transform: none !important;
+  }
+  .panel,
+  .row[data-open] .panel {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Balmoral Quay Marina. Light only: a cream page, navy type, a blue-grey berth section and a navy
+   footer. Colours sampled from _design/Desktop.png. Type sizes are fluid: desktop/tablet scale from
+   the 1440 frame (--u = 1 design px, capped at 1920px), phones (< 768px) scale from the 375 mobile
+   frame (--um) with legibility floors.
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+  --cream: #eadfd4; /* page ground, strip, intro / advantage / location */
+  --navy: #022032; /* type on cream, buttons, berth pills, footer */
+  --berth: #97a3ad; /* "Select your berth" ground */
+  --pontoon: #b8bfc1; /* berth map pontoons */
+  --field-line: rgba(255, 255, 255, 0.75); /* form rules on navy */
+  --focus: #022032;
+  --error: #a4262c; /* form errors on cream (not in the design palette) */
+  --error-on-navy: #ffb4ab; /* form errors on navy */
+
+  /* design units */
+  --u: calc(min(100vw, 1920px) / 1440);
+  --um: calc(100vw / 375);
+
+  /* layout: 40px side margin at 1440, 20px on phones */
+  --gutter: max(20px, calc(var(--u) * 40));
+  /* the thick white rule between blocks: 20px at 1440 */
+  --rule: max(12px, calc(var(--u) * 20));
+
+  /* type (desktop / tablet): design px x --u, floored for small tablets */
+  --fs-display: max(30px, calc(var(--u) * 42));
+  --fs-h2: max(28px, calc(var(--u) * 40));
+  --fs-statement: max(22px, calc(var(--u) * 32));
+  --fs-card-title: max(20px, calc(var(--u) * 30));
+  --fs-form-title: max(18px, calc(var(--u) * 24));
+  --fs-lead: max(17px, calc(var(--u) * 22));
+  --fs-body: max(14px, calc(var(--u) * 16));
+  --fs-button: max(14px, calc(var(--u) * 15));
+  --fs-label: max(12px, calc(var(--u) * 14));
+  --fs-field: max(12px, calc(var(--u) * 14));
+  --fs-meta: max(11px, calc(var(--u) * 13));
+  --fs-strip: max(10px, calc(var(--u) * 12));
+  --fs-fine: max(11px, calc(var(--u) * 12));
+
+  /* motion (mirrors src/lib/motion.ts) */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-hover: 350ms;
+  --d-step: 600ms;
+  --d-acc: 700ms;
+  --d-reveal: 900ms;
+  --d-hero: 1100ms;
+  --d-image: 1400ms;
+}
+
+/* phones: the 375 mobile frame (Mobile.png), floored for legibility */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --rule: 14px;
+    --fs-display: clamp(28px, calc(var(--um) * 32.5), 38px);
+    --fs-h2: clamp(28px, calc(var(--um) * 32.5), 38px);
+    --fs-statement: clamp(19px, calc(var(--um) * 22), 26px);
+    --fs-card-title: clamp(19px, calc(var(--um) * 22), 26px);
+    --fs-form-title: clamp(15px, calc(var(--um) * 15), 18px);
+    --fs-lead: clamp(14px, calc(var(--um) * 14), 17px);
+    --fs-body: clamp(13px, calc(var(--um) * 13), 15px);
+    --fs-button: clamp(14px, calc(var(--um) * 14), 16px);
+    --fs-label: clamp(12px, calc(var(--um) * 13), 14px);
+    --fs-field: clamp(11px, calc(var(--um) * 11), 13px);
+    --fs-meta: clamp(10px, calc(var(--um) * 10), 12px);
+    --fs-strip: clamp(9px, calc(var(--um) * 9), 11px);
+    --fs-fine: clamp(10px, calc(var(--um) * 10), 12px);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--cream);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.32;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  /* no widows: display lines balance, running text is pretty */
+  h1,
+  h2,
+  h3,
+  h4,
+  legend {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  figcaption,
+  blockquote,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  /* on navy / photos / the berth section the ring is white */
+  .on-navy:focus-visible,
+  .on-navy :focus-visible,
+  .on-photo :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* there is no fixed header, so anchors only need a little air */
+  [id] {
+    scroll-margin-top: 24px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: currentColor;
+    opacity: var(--ph-opacity, 1);
+  }
+}
+
+@layer components {
+  /* underlined text link (footer "View in maps", "Privacy policy"). Hover lifts the line a touch. */
+  .u-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    transition: text-underline-offset var(--d-hover) var(--e-out), opacity var(--d-hover) var(--e-out);
+  }
+  .u-link:hover {
+    text-underline-offset: 0.28em;
+  }
+
+  /* plain link: no underline at rest, a 1px line draws L→R on hover (tel / mailto values) */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 100% calc(100% - 0.05em);
+    background-size: 0% 1px;
+    padding-bottom: 2px;
+    transition: background-size var(--d-step) var(--e-out);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-position: 0% calc(100% - 0.05em);
+    background-size: 100% 1px;
+  }
+
+  /* the → nudges right when its link / button is hovered */
+  .arrow-nudge {
+    display: inline-block;
+    transition: transform var(--d-hover) var(--e-out);
+  }
+  a:hover .arrow-nudge,
+  button:hover .arrow-nudge,
+  .group:hover .arrow-nudge {
+    transform: translate3d(5px, 0, 0);
+  }
+
+  /* the thick white rule between blocks (advantage cards, location): draws L→R once shown */
+  .bq-rule {
+    display: block;
+    height: var(--rule);
+    background: #fff;
+    transform-origin: 0 50%;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------------- motion primitives
+     All one-shot reveals are CSS transitions switched on by a data-shown attribute that an
+     IntersectionObserver (or the hero's image load) sets. Without JS (html:not([data-js])) every
+     element is visible; under prefers-reduced-motion only opacity fades (block at the end). */
+
+  /* Reveal / SectionReveal: data-reveal="" = the block; "group" = each direct child, staggered;
+     "items" = each [data-reveal-item] descendant, staggered in DOM order (image then type) */
+  [data-reveal=''],
+  [data-reveal='group'] > *,
+  [data-reveal='items'] [data-reveal-item] {
+    opacity: 0;
+    transform: translate3d(0, var(--ry, 24px), 0);
+    transition: opacity var(--d-reveal) var(--e-out), transform var(--d-reveal) var(--e-out);
+    transition-delay: calc(var(--rd, 0ms) + var(--ri, 0) * var(--rs, 120ms));
+  }
+  /* horizontal variant ("ease-in horizontally, post by post") */
+  [data-reveal-x] [data-reveal-item],
+  [data-reveal-x][data-reveal='group'] > * {
+    transform: translate3d(var(--rx, 60px), 0, 0);
+  }
+  [data-reveal=''][data-shown],
+  [data-reveal='group'][data-shown] > *,
+  [data-reveal='items'][data-shown] [data-reveal-item] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* LineReveal: each line clipped, rises 105% → 0 */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .line-mask > .line-inner {
+    display: block;
+    transform: translate3d(0, calc(105% + 0.15em), 0);
+    transition: transform var(--d-reveal) var(--e-out);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-shown] .line-mask > .line-inner {
+    transform: none;
+  }
+
+  /* fade + rise (hero type): opacity 0 → 1, y 24 → 0, delay --rd; shown by a [data-shown] ancestor.
+     The hidden state is 0.01, not 0: invisible to the eye, but Chrome counts it as painted, so the
+     hero's LCP is not held back by the reveal (opacity 0 is skipped as an LCP candidate). */
+  .rise {
+    display: block;
+    opacity: 0.01;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity var(--d-reveal) var(--e-out), transform var(--d-reveal) var(--e-out);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-shown] .rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* hero media: "Image loads first" (opacity 0 → 1, scale 1.04 → 1) once [data-hero] is shown */
+  [data-hero] [data-hero-media] {
+    opacity: 0.01;
+    transform: scale(1.04);
+    transition: opacity var(--d-hero) var(--e-out), transform var(--d-hero) var(--e-out);
+  }
+  [data-hero][data-shown] [data-hero-media] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ImageReveal: the frame un-clips bottom → top (inset 100% → 0) while the photo settles from
+     scale 1.12 → 1 (1400ms). Shown by its own [data-shown] (ImageReveal) or a reveal ancestor's. */
+  [data-img-reveal] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--d-image) var(--e-out);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-img-reveal] [data-img-inner] {
+    transform: scale(1.12);
+    transition: transform var(--d-image) var(--e-out);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-shown][data-img-reveal],
+  [data-shown] [data-img-reveal] {
+    clip-path: inset(0 0 0 0);
+  }
+  [data-shown][data-img-reveal] [data-img-inner],
+  [data-shown] [data-img-reveal] [data-img-inner] {
+    transform: none;
+  }
+
+  /* .bq-rule[data-draw]: the white rule draws L→R (scaleX 0 → 1) when a reveal ancestor is shown */
+  .bq-rule[data-draw] {
+    transform: scaleX(0);
+    transition: transform var(--d-image) var(--e-out);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-shown] .bq-rule[data-draw],
+  .bq-rule[data-draw][data-shown] {
+    transform: none;
+  }
+
+  /* No JS: everything visible. html[data-js] is set by an inline script in <head>. If the bundles
+     never mount (blocked, a 404 after a redeploy, a crash), the same script sets html[data-failsafe]
+     after 3s (layout.tsx), which shows every hidden reveal state too, so nothing stays invisible. */
+  html:is(:not([data-js]), [data-failsafe]) [data-reveal=''],
+  html:is(:not([data-js]), [data-failsafe]) [data-reveal='group'] > *,
+  html:is(:not([data-js]), [data-failsafe]) [data-reveal='items'] [data-reveal-item],
+  html:is(:not([data-js]), [data-failsafe]) .rise,
+  html:is(:not([data-js]), [data-failsafe]) [data-hero] [data-hero-media] {
+    opacity: 1;
+    transform: none;
+  }
+  html:is(:not([data-js]), [data-failsafe]) .line-mask > .line-inner,
+  html:is(:not([data-js]), [data-failsafe]) [data-img-reveal] [data-img-inner],
+  html:is(:not([data-js]), [data-failsafe]) .bq-rule[data-draw] {
+    transform: none;
+  }
+  html:is(:not([data-js]), [data-failsafe]) [data-img-reveal] {
+    clip-path: none;
+  }
+}
+
+/* Reduced motion: no transforms, no loops; transitions are opacity/colour only, <= 200ms. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
+    transition-duration: 200ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal=''],
+  [data-reveal='group'] > *,
+  [data-reveal='items'] [data-reveal-item],
+  .rise,
+  [data-hero] [data-hero-media],
+  .line-mask > .line-inner,
+  [data-img-reveal] [data-img-inner],
+  .bq-rule[data-draw] {
+    transform: none !important;
+  }
+  /* images fade instead of un-clipping */
+  [data-img-reveal] {
+    clip-path: none !important;
+    opacity: 0;
+  }
+  [data-shown][data-img-reveal],
+  [data-shown] [data-img-reveal],
+  html:is(:not([data-js]), [data-failsafe]) [data-img-reveal] {
+    opacity: 1;
+  }
+}

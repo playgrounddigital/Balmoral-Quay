@@ -1,0 +1,109 @@
+/*
+ * Hero motion that is specific to Balmoral Quay (the shared hero sequence lives in globals.css).
+ *
+ * 1. Wordmark letters: once the <HeroReveal> root is [data-shown] (film can paint), each drawn
+ *    letter of the BQ wordmark fades and rises (34 units ~ 33px at 1440) in reading order, 40ms
+ *    apart from 0.4s, while the film is still settling ("image first, type second", as the house system).
+ *    Targets the Wordmark SVG structure: svg > g(word) > g(letter) > path. Paths carry no transform
+ *    attribute, so the CSS transform does not displace them. Visible without JS / after the 3s
+ *    failsafe; reduced motion: opacity only (globals.css limits transitions to opacity, 200ms).
+ * 2. Conditions strip: a slow seamless ticker on phones (two copies, -50%), static and centred from
+ *    md up; paused on hover, and under reduced motion it is a plain swipeable row.
+ */
+
+.letters > g > g > path {
+  opacity: 0.01;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 900ms var(--e-out),
+    transform var(--d-hero) var(--e-out);
+}
+[data-shown] .letters > g > g > path {
+  opacity: 1;
+  transform: none;
+}
+:global(html:not([data-js])) .letters > g > g > path,
+:global(html[data-failsafe]) .letters > g > g > path {
+  opacity: 1;
+  transform: none;
+}
+
+.letters > g:nth-of-type(1) > g:nth-child(1) > path {
+  transition-delay: 400ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(2) > path {
+  transition-delay: 440ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(3) > path {
+  transition-delay: 480ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(4) > path {
+  transition-delay: 520ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(5) > path {
+  transition-delay: 560ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(6) > path {
+  transition-delay: 600ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(7) > path {
+  transition-delay: 640ms;
+}
+.letters > g:nth-of-type(1) > g:nth-child(8) > path {
+  transition-delay: 680ms;
+}
+.letters > g:nth-of-type(2) > g:nth-child(1) > path {
+  transition-delay: 720ms;
+}
+.letters > g:nth-of-type(2) > g:nth-child(2) > path {
+  transition-delay: 760ms;
+}
+.letters > g:nth-of-type(2) > g:nth-child(3) > path {
+  transition-delay: 800ms;
+}
+.letters > g:nth-of-type(2) > g:nth-child(4) > path {
+  transition-delay: 840ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letters > g > g > path {
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- conditions ticker (phones) */
+.strip.viewport {
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.viewport:hover .track,
+.viewport:active .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (min-width: 768px) {
+  .track {
+    width: auto;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none !important;
+  }
+  .strip.viewport {
+    overflow-x: auto;
+  }
+  .track > .dup {
+    display: none;
+  }
+}
