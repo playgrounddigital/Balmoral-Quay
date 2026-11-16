@@ -9,7 +9,8 @@ const securityHeaders = [
 /**
  * Production only (`next dev` needs eval and a websocket for HMR; HSTS means nothing on localhost).
  * The CSP allows inline scripts/styles: Next 14's runtime and the JS-flag script in layout.tsx are
- * inline and there are no nonces. Everything (fonts, images, API) is same-origin.
+ * inline and there are no nonces. Everything is same-origin except the Google Maps JavaScript API
+ * (Location section), whose script, tiles, fonts and workers are allowed per Google's CSP guide.
  */
 const productionHeaders = [
   // one year, this host only: includeSubDomains / preload only once every subdomain is confirmed on HTTPS
@@ -18,11 +19,13 @@ const productionHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "img-src 'self' data: blob:",
-      "font-src 'self' data:",
-      "style-src 'self' 'unsafe-inline'",
-      "script-src 'self' 'unsafe-inline'",
-      "connect-src 'self'",
+      "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "script-src 'self' 'unsafe-inline' https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com https://*.googleusercontent.com blob:",
+      "connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com data: blob:",
+      "frame-src https://*.google.com",
+      "worker-src blob:",
       "object-src 'none'",
       "base-uri 'self'",
       "frame-ancestors 'none'",

@@ -26,8 +26,8 @@ export const address = {
   /** footer: two lines */
   lines: ['43 Liverpool St,', 'Rippleside VIC 3215'],
   mapsHref: 'https://www.google.com/maps/search/?api=1&query=Balmoral+Quay+Marina%2C+43+Liverpool+St%2C+Rippleside+VIC+3215',
-  /** approximate marina position (JSON-LD geo) */
-  geo: { latitude: -38.1263, longitude: 144.3536 },
+  /** marina position (Google geocode of the address; JSON-LD geo + Location map pin) */
+  geo: { latitude: -38.1262, longitude: 144.358 },
 } as const
 
 export type Person = { name: string; role?: string; phone: string; phoneHref: string; phoneIntl: string }

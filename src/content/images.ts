@@ -19,8 +19,8 @@ export const images = {
   /** Hero film poster / first frame: aerial of a sportfishing boat carving a wake offshore */
   heroPoster: {
     src: '/images/home/hero-poster.jpg',
-    width: 1920,
-    height: 1080,
+    width: 1906,
+    height: 1072,
     alt: 'Aerial view of a sportfishing boat carving a white wake across open blue water',
     position: '50% 50%',
   },

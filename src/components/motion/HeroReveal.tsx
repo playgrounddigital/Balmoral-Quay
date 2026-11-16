@@ -131,8 +131,7 @@ export function HeroVideo({ src, poster, className, overlayClassName }: VideoPro
         <Image src={poster.src} alt="" fill sizes="100vw" priority quality={80} onLoad={ready} className="object-cover" style={{ objectPosition: poster.position ?? '50% 50%' }} />
         <video
           ref={ref}
-          // scaled a touch: the source has 4px black letterbox bars top and bottom
-          className="absolute inset-0 h-full w-full scale-[1.015] object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: poster.position ?? '50% 50%' }}
           src={src}
           poster={poster.src}
