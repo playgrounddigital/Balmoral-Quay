@@ -16,12 +16,12 @@ export type ImageAsset = {
 }
 
 export const images = {
-  /** Hero film poster / first frame: aerial of a sportfishing boat carving a wake offshore */
+  /** Hero film poster: the frame the film opens on (hero.video.start, 11.1s), two boats heading out across dark blue water */
   heroPoster: {
     src: '/images/home/hero-poster.jpg',
     width: 1906,
     height: 1072,
-    alt: 'Aerial view of a sportfishing boat carving a white wake across open blue water',
+    alt: 'Aerial view of two boats carving white wakes across deep blue water',
     position: '50% 50%',
   },
   /** "Get on the water": aerial of the marina, Rippleside and Corio Bay toward Geelong */

@@ -98,6 +98,11 @@ type VideoProps = {
   src: string
   /** first frame / fallback still (also what reduced-motion visitors see) */
   poster: ImageAsset
+  /**
+   * seconds into the film to open on, and to loop back to (the footage before it never plays).
+   * The poster should be this same frame so nothing flashes before the video paints.
+   */
+  start?: number
   /** wrapper classes: position/size the box (the video fills it, object-cover) */
   className?: string
   /** a translucent overlay over the footage for legibility, e.g. 'bg-black/15' */
@@ -109,22 +114,41 @@ type VideoProps = {
  * as soon as it can paint, then cues the type. Under prefers-reduced-motion it stays paused on the
  * poster frame. Decorative (aria-hidden): the hero's text carries the meaning.
  */
-export function HeroVideo({ src, poster, className, overlayClassName }: VideoProps) {
+export function HeroVideo({ src, poster, start = 0, className, overlayClassName }: VideoProps) {
   const ready = useContext(Ctx)
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const v = ref.current
     if (!v) return
+    // with a start offset the native `loop` would rewind to 0, so loop by hand back to `start`;
+    // the #t= media fragment on the src already opens there, this covers any browser that ignores it
+    const toStart = () => {
+      if (start > 0 && v.currentTime < start - 0.1) v.currentTime = start
+    }
+    const loopToStart = () => {
+      v.currentTime = start
+      v.play().catch(() => {})
+    }
+    if (start > 0) {
+      if (v.readyState >= 1) toStart()
+      v.addEventListener('loadedmetadata', toStart)
+      v.addEventListener('ended', loopToStart)
+    }
+    const cleanup = () => {
+      v.removeEventListener('loadedmetadata', toStart)
+      v.removeEventListener('ended', loopToStart)
+    }
     if (isReducedMotion()) {
       v.removeAttribute('autoplay')
       v.pause()
       ready()
-      return
+      return cleanup
     }
     if (v.readyState >= 2) ready()
     // autoplay can be refused (low-power mode): try once more, the poster stays otherwise
     v.play().catch(() => {})
-  }, [ready])
+    return cleanup
+  }, [ready, start])
   return (
     <div aria-hidden className={cn('overflow-hidden', className)}>
       <div data-hero-media className="relative h-full w-full">
@@ -133,11 +157,11 @@ export function HeroVideo({ src, poster, className, overlayClassName }: VideoPro
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: poster.position ?? '50% 50%' }}
-          src={src}
+          src={start > 0 ? `${src}#t=${start}` : src}
           poster={poster.src}
           autoPlay
           muted
-          loop
+          loop={start <= 0}
           playsInline
           preload="metadata"
           onLoadedData={ready}

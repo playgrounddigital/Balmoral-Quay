@@ -1,4 +1,4 @@
-import { berths, contactDetails } from '@/content/site'
+import { berths } from '@/content/site'
 import SectionReveal from '@/components/motion/SectionReveal'
 import Label from '@/components/bq/Label'
 import Button from '@/components/ui/Button'
@@ -6,18 +6,13 @@ import Accordion from '@/components/ui/Accordion'
 import BerthMap from '@/components/bq/Berths/BerthMap'
 import Compass from '@/components/bq/Berths/Compass'
 
-/** "Price list": there is no price-list file, so it opens an email asking Allan for it */
-const priceListHref = `mailto:${contactDetails.email}?subject=${encodeURIComponent('Berth price list request')}&body=${encodeURIComponent(
-  `Hi Allan,\n\n${berths.priceListMessage}\n\nThanks,\n`,
-)}`
-
 function Actions({ className }: { className?: string }) {
   return (
     <div className={className}>
       <Button href={berths.enquire.href} className="max-md:min-w-[calc(var(--um)*148)] md:w-[max(126px,calc(var(--u)*148))] md:px-0">
         {berths.enquire.label}
       </Button>
-      <Button href={priceListHref} className="max-md:min-w-[calc(var(--um)*148)] md:w-[max(126px,calc(var(--u)*148))] md:px-0">
+      <Button href={berths.priceList.href} target="_blank" rel="noopener" className="max-md:min-w-[calc(var(--um)*148)] md:w-[max(126px,calc(var(--u)*148))] md:px-0">
         {berths.priceList.label}
       </Button>
     </div>

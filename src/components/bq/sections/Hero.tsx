@@ -32,6 +32,7 @@ export default function Hero() {
       <div className="relative flex flex-1 flex-col justify-between overflow-hidden text-white">
         <HeroVideo
           src={hero.video.src}
+          start={hero.video.start}
           poster={images.heroPoster}
           className="absolute inset-0"
           overlayClassName="bg-gradient-to-b from-black/10 via-transparent via-45% to-black/30"

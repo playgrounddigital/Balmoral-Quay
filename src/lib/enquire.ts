@@ -5,7 +5,7 @@ import { enquiry } from '@/content/site'
 import { smoothScrollTo } from '@/lib/smoothScroll'
 
 /**
- * Cross-section hand-off to the footer enquiry form: any component (berth map, "Price list")
+ * Cross-section hand-off to the footer enquiry form: any component (e.g. the berth map)
  * calls `requestEnquiry({ berth, message })`; the form (useEnquiryRequest) prefills itself, and the
  * page glides down to #enquire. A window CustomEvent, so sections need no shared React state.
  *

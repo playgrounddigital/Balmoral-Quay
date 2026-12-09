@@ -96,7 +96,7 @@ export function siteJsonLd() {
         ],
         openingHoursSpecification: [
           { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '13:00' },
-          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '10:00', closes: '12:00' },
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '10:00', closes: '12:00' },
         ],
         amenityFeature: berths.features.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
         employee: [

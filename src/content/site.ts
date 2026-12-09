@@ -62,7 +62,11 @@ export const hero = {
   /** phones break the tagline over two lines */
   taglineLines: ['Geelong’s better', 'boating experience'],
   cta: { label: 'Enquire now', href: '#enquire' },
-  video: { src: '/video/hero.mp4', type: 'video/mp4' },
+  /**
+   * `start`: the film opens (and loops back to) the aerial two-boat shot at 11.1s, per client
+   * feedback; the shot runs 11.067s to the 17.067s cut. The poster is this same frame.
+   */
+  video: { src: '/video/hero.mp4', type: 'video/mp4', start: 11.1 },
 } as const
 
 /* ------------------------------------------------------------------ 2. Intro */
@@ -150,9 +154,8 @@ export const berths = {
   id: 'berths',
   label: 'Select your berth',
   enquire: { label: 'Enquire now', href: '#enquire' },
-  priceList: { label: 'Price list', href: '#enquire' },
-  /** message prefilled when "Price list" is used */
-  priceListMessage: 'Please send me the current berth price list.',
+  /** the client's rates sheet (PDF in public/docs), opened in a new tab */
+  priceList: { label: 'Price list', href: '/docs/balmoral-quay-marina-rates.pdf' },
   featuresTitle: 'Features',
   features: [
     'Berth sizes — 12m to 25m',
@@ -186,7 +189,7 @@ export const location = {
   visit: { label: 'Visit', value: address.oneLine, mobileLines: address.lines },
   hours: {
     label: 'Hours',
-    lines: ['Monday to Friday 9am-1pm', 'Weekends 10am-12pm', 'Other Times by Appointment'],
+    lines: ['Monday to Friday between 9am-1pm', 'Saturdays between 10am-12pm', 'Other Times by Appointment'],
   },
   contact: {
     label: 'Contact',
