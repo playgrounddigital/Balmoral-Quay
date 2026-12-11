@@ -19,7 +19,7 @@ import { isEmail } from './email'
  *    check), else 415; at most 20 kB (413), enforced while it is read
  *
  * Env (see .env.example): SMTP_HOST / _PORT (465) / _SECURE ('true') / _USER / _PASS,
- * SMTP_TO (defaults to the marina manager's address), TRUST_PROXY=1 when a proxy that overwrites
+ * SMTP_TO (comma-separated list; defaults to the marina manager's address), TRUST_PROXY=1 when a proxy that overwrites
  * x-real-ip / X-Forwarded-For sits in front (automatic on Vercel).
  */
 
@@ -233,4 +233,11 @@ export const mailFrom = () => {
   smtpEnv()
   return `"${SENDER_NAME}" <${process.env.SMTP_USER}>`
 }
-export const mailTo = () => process.env.SMTP_TO || DEFAULT_TO
+/** SMTP_TO may list several recipients, comma separated: `a@x.com, b@y.com`. Invalid entries are dropped. */
+export const mailTo = (): string[] => {
+  const list = (process.env.SMTP_TO ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s && isEmail(s))
+  return list.length ? list : [DEFAULT_TO]
+}
